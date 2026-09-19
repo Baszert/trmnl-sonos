@@ -1,0 +1,84 @@
+{% assign zone = now_playing | sample %}
+
+<!--- Render icons -->
+{% capture status_icons %}
+{% if zone.shuffle %} <img src="{{ image_url }}/shuffle.svg" class="h--4"> {% endif %}
+{% if zone.repeat != "off" %} <img src="{{ image_url }}/repeat.svg" class="h--4"> {% endif %}
+{% endcapture %}
+
+{% template column_card %}
+<!-- Template Column -->
+<div class="p--4 bg--gray-75 lg:bg--gray-70 rounded flex flex--col w--full h--full">
+  <!-- Top bar -->
+  <div class="w--full flex flex--row flex-center--y">
+    <div class="stretch title--small lg:title--base" data-clamp="1">{{ speaker }}</div>
+    <div class="value--xsmall flex flex--center-y">
+      <span class="label--small py--1 px--2 bg--white lg:py--2 lg:px--3 rounded--full">{{ service }}</span>
+    </div>
+  </div>
+
+  <!-- Playing -->
+  <div class="flex flex--col h--full gap w--full lg:mt--4 portrait:mt--5">
+    <div class="flex--row stretch lg:flex--center {% if hide_artwork == 'true' %}hidden lg:flex{% else %}flex{% endif %}">
+      <div class="aspect--1/1 h--full w--auto lg:h--auto lg:w--full lg:portrait:w--full lg:portrait:h--auto bg--white shadow rounded">
+        <img src="{{ cover }}" class="w--full image-dither">
+      </div>
+    </div>
+    <div class="flex flex--col w--full">
+      <div class="w--full">
+        <div class="flex flex--bottom mb--3">
+          <div class="flex flex--col stretch">
+            <span class="title lg:title--large w--full" data-clamp="1">{{ track }}</span>
+            <span class="title title--small w--full" data-clamp="1">
+              {{ artist }} {% if album != '' %} &mdash; {{ album }} {% endif %}
+            </span>
+          </div>
+          <div>
+            <div class="value--xsmall mb--2 text--right">
+              {{ icons }}
+            </div>
+            <span class="label label--small text--gray-40">{{ position }} {% if duration != '' %}/ {{ duration }}{% endif %}</span>
+          </div>
+        </div>
+        <div class="bg--white rounded--full">
+          <div class="bg--gray-50 h--3" style="width: {{ progress }}%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endtemplate %}
+
+
+{% if active_zones > 0 %}
+<div class="layout h--full gap--none">
+  <div class="h--full grid gap--small border-h-2">
+    {% render "column_card",
+    speaker: zone.speaker,
+    album: zone.album,
+    track: zone.track,
+    artist: zone.artist,
+    cover: zone.cover_url,
+    duration: zone.duration_formatted,
+    position: zone.position_formatted,
+    progress: zone.progress_percentage,
+    service: zone.service,
+    icons: status_icons,
+    %}
+  </div>
+</div>
+
+<div class="title_bar bg--white p--3">
+  <span class=""><img src="{{ image_url }}/logo-sonos.svg" class="h--4"></span>
+  <span class="instance">{% if active_zones > 0 %}{{ active_zones }} playing{% endif %}</span>
+</div>
+
+{% else %}
+<div class="layout h--full gap--none">
+  <div class="title">Nothing is playing at the moment.</div>
+</div>
+
+<div class="title_bar bg--white p--3">
+  <div class="w--full flex flex--row flex--center"><img src="{{ image_url }}/logo-sonos.svg" class="h--4"></div>
+</div>
+{% endif %}

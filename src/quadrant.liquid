@@ -1,0 +1,76 @@
+{% assign zone = now_playing | sample %}
+
+{% capture status_icons %}
+{% if zone.shuffle %} <img src="{{ image_url }}/shuffle.svg" class="h--4"> {% endif %}
+{% if zone.repeat != "off" %} <img src="{{ image_url }}/repeat.svg" class="h--4"> {% endif %}
+{% endcapture %}
+
+{% assign speaker = zone.speaker %}
+{% assign service = zone.service %}
+
+{% template hhHorizontal %}
+<!-- Template small -->
+<div class="bg--gray-75 lg:bg--gray-70 rounded--large w--full h--full flex flex--row lg:portrait:flex--col flex--left gap--none">
+  <div class="h--full aspect--1/1 bg--white lg:portrait:w--64 lg:portrait:h--64 lg:portrait:mt--5 lg:portrait:rounded">
+    <img src="{{ cover }}" class="h--full image-dither">
+  </div>
+
+  <div class="stretch p--4 flex flex--col">
+    <div class="flex flex--col flex--bottom mb--1 lg:mb--2 stretch">
+      <div class="flex flex--col stretch">
+        <span class="title title--base w--full" data-clamp="2">{{ track }}</span>
+        <span class="title title--small w--full" data-clamp="1">
+          {{ artist }}
+        </span>
+        {% if album != '' %}
+        <span class="title title--small w--full" data-clamp="1">
+          {% if album != '' %} {{ album }} {% endif %}
+        </span>
+        {% endif %}
+      </div>
+      <div class="flex flex--col flex--left w--full">
+        {% if icons %}
+        <div class="value--xsmall mb--2 text--right">
+          {{ icons }}
+        </div>
+        {% endif %}
+        <span class="label label--small text--gray-40">{{ position }} {% if duration != '' %}/ {{ duration }}{% endif %}</span>
+      </div>
+    </div>
+    <div class="bg--white rounded--full w--full">
+      <div class="bg--gray-50 h--2" style="width: {{ progress }}%"></div>
+    </div>
+  </div>
+</div>
+{% endtemplate %}
+
+{% if active_zones > 0 %}
+<div class="layout h--full gap--none">
+  <div class="flex flex--col w--full h--full">
+    {% render "hhHorizontal",
+    album: zone.album,
+    track: zone.track,
+    artist: zone.artist,
+    cover: zone.cover_url,
+    duration: zone.duration_formatted,
+    position: zone.position_formatted,
+    progress: zone.progress_percentage,
+    icons: status_icons,
+    %}
+  </div>
+</div>
+
+<div class="title_bar bg--white p--3">
+  <span class=""><img src="{{ image_url }}/logo-sonos.svg" class="h--4"></span>
+  <span class="instance">{{ speaker }} - {{ service }}</span>
+</div>
+
+{% else %}
+<div class="layout h--full gap--none">
+  <div class="title">Nothing is playing at the moment.</div>
+</div>
+
+<div class="title_bar bg--white p--3">
+  <div class="w--full flex flex--row flex--center"><img src="{{ image_url }}/logo-sonos.svg" class="h--4"></div>
+</div>
+{% endif %}
