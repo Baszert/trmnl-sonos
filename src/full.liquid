@@ -83,7 +83,7 @@
 {% endtemplate %}
 
 {% if active_zones > 0 %}
-<div class="layout h--full gap--none">
+<div class="layout sonos-plugin h--full gap--none">
   <div class="h--full grid gap border-h-2
     {% if active_zones == 3 or active_zones == 4 %}portrait:col col--center portrait:gap{% endif %}">
     {% for zone in now_playing | limit:4 %}

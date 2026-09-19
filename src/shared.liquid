@@ -2,12 +2,13 @@
 {% assign image_url = "https://trmnl.achtnegen.nl/sonos/icons/" %}
 
 <style>
-  svg {
+  /* Scoped to .sonos-plugin: a bare "svg" rule would resize every SVG in a mashup */
+  .sonos-plugin svg {
     height: 1em;
     aspect-ratio: 1 / 1;
   }
 
-  .shadow {
+  .sonos-plugin .shadow {
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
   }
 </style>
