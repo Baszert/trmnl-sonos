@@ -1,0 +1,43 @@
+---
+strategy: polling
+no_screen_padding: 'no'
+dark_mode: 'no'
+static_data: ''
+polling_verb: get
+framework_version: latest
+serverless_language: ''
+polling_url: https://sonos-trmnl-api.vercel.app/api?trmnl_token={{ oauth_access_token }}
+polling_headers: Authorization=Bearer {{ oauth_access_token }}
+polling_body: ''
+id: 261848
+oauth_enabled: 'true'
+oauth_pkce_enabled: 'no'
+oauth_authorize_url: https://api.sonos.com/login/v3/oauth
+oauth_token_url: https://sonos-trmnl-api.vercel.app/oauth/token
+oauth_scopes: playback-control-all
+oauth_scope_separator: ''
+oauth_refresh_url: ''
+oauth_auth_params: ''
+oauth_token_headers: ''
+oauth_token_site: ''
+oauth_token_params: ''
+oauth_token_request_auth_method: ''
+oauth_body_format: ''
+oauth_token_response_metadata: ''
+oauth_authorization_method: ''
+oauth_refresh_params: ''
+oauth_token_field_name: ''
+oauth_expiry_field_name: ''
+oauth_expiry_strategy: ''
+oauth_fixed_expiry_ms: ''
+custom_fields:
+- name: About this plugin
+  keyname: author_bio
+  field_type: author_bio
+  description: See what music is playing on your Sonos speakers or headphones. See the songs, or input that is used by your Sonos speaker(s). You can also see the source (eg. Spotify, Apple Music, Deezer) and the length of the song. Missing something? Let me know!
+  help_text: March 26th, 2026 - No results the last couple of refreshes? Try to login again via OAuth. There has been a bug where you could see wrong rooms playing music.
+  category: entertainment,custom
+  email_address: trmnl@achtnegen.nl
+name: Sonos - Now Playing
+description: In what zone are you playing music?
+refresh_interval: 60
