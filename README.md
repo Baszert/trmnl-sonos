@@ -1,9 +1,15 @@
-# Sonos - Now Playing
+# Sonos – Now Playing
 
-A [TRMNL](https://trmnl.com) plugin for ePaper displays, connected by
-[GitHub Sync](https://help.trmnl.com/en/articles/15977899-github-sync): every save in TRMNL lands here as a commit.
+See what's playing on your Sonos speakers or headphones: song, artist, source (Spotify, Apple Music, Deezer, line-in…) and track length, per room.
 
-<img width="150" alt="image" src="https://trmnl.com/images/brand/badges/light/works-with-trmnl/trmnl-badge-works-with-light.svg" />
+<a href="https://trmnl.com/recipes/261848"><img width="150" alt="Works with TRMNL" src="https://trmnl.com/images/brand/badges/light/works-with-trmnl/trmnl-badge-works-with-light.svg" /></a>
+
+## Setup
+Log in with your Sonos account via the OAuth button in the plugin settings. No other settings needed.
+
+No results for a while? Log in again via OAuth.
+
+Data from the Sonos Control API, through a small proxy that handles the token exchange.
 
 ### Develop locally
 
@@ -14,6 +20,4 @@ gem install trmnl_preview
 trmnlp serve
 ```
 
-### Discoverability
-
-Add the `trmnl` topic to this repo so other TRMNL plugin builders can find it.
+Questions or ideas? trmnl@achtnegen.nl or @Bastronautica on Discord.
